@@ -16,4 +16,5 @@ jobs:
       - uses: mergifyio/gha-mergify-ci@v25
         with:
           action: junit-process
+          token: ${{ secrets.MERGIFY_TOKEN }}
           report_path: junit.xml
